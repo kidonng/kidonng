@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="Kid / @kidonng" class="bg-kid-beige">
+    <main class="max-w-3xl mx-auto p-8 font-playpen-sans text-kid-dark-brown">
+        <img class="w-10" src="/icon.svg" alt="Logo">
+
+        <h1 class="text-2xl font-medium mt-6">Kid / @kidonng</h1>
+
+        <marquee class="font-bold mt-6">🚧 Under Construction 🚧 &nbsp;&nbsp;&nbsp;&nbsp; 🚧 Under Construction 🚧 &nbsp;&nbsp;&nbsp;&nbsp; 🚧 Under Construction 🚧</marquee>
+
+        <nav class="inline-flex flex-col gap-4 mt-12">
+            <a class="underline hover:decoration-wavy" href="https://t.me/s/kichann">Channel</a>
+            <a class="underline hover:decoration-wavy" href="https://kidonng.notion.site">Notion</a>
+            <a class="underline hover:decoration-wavy" href="https://github.com/kidonng">GitHub</a>
+            <a class="underline hover:decoration-wavy" href="https://t.me/kidonng">Telegram</a>
+            <a class="underline hover:decoration-wavy" href="mailto:hi@xuann.wang">Email</a>
+        </nav>
+    </main>
+
+    <footer class="text-center mt-8" hidden>
+        <a class="text-xs text-gray-500 font-light" href="https://beian.miit.gov.cn"></a>
+    </footer>
+</Base>
+
+<script>
+function ICP() {
+    if (navigator.language !== 'zh-CN') return;
+
+    const footer = document.querySelector('footer');
+    const link = document.querySelector('footer a');
+    const number = unescape(atob('JXU4RDYzSUNQJXU1OTA3MjAyMTAxMTAwNSV1NTNGNy0x'))
+
+    footer.hidden = false;
+    link.textContent = number;
+}
+
+ICP()
+</script>

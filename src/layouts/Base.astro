@@ -1,0 +1,24 @@
+---
+import '../base.css'
+import '@fontsource-variable/playpen-sans'
+
+interface Props {
+    title: string
+    class?: string
+}
+
+const { title, class: className } = Astro.props
+---
+
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{title}</title>
+        <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    </head>
+
+    <body class={className}>
+        <slot />
+    </body>
+</html>

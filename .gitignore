@@ -1,6 +1,3 @@
 node_modules
-
-.tanstack
+.astro
 dist
-
-src/fonts
