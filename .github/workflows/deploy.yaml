@@ -36,4 +36,4 @@ jobs:
             -r ${{ secrets.TENCENT_CLOUD_COS_REGION }}
 
       - name: Upload to Tencent Cloud COS
-        run: uvx --python 3.11 coscmd upload -r dist/client/ /
+        run: uvx --python 3.11 coscmd upload -r dist/ /
