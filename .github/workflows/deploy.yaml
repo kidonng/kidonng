@@ -1,0 +1,39 @@
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup mise
+        uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+
+      - name: Install uv
+        run: mise use -g uv
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build project
+        run: bun run build
+
+      # coscmd does not support Python 3.12+
+      # https://github.com/tencentyun/coscmd/issues/311
+      - name: Configure Tencent Cloud COS
+        run: |
+          uvx --python 3.11 coscmd config \
+            -a ${{ secrets.TENCENT_CLOUD_SECRET_ID }} \
+            -s ${{ secrets.TENCENT_CLOUD_SECRET_KEY }} \
+            -b ${{ secrets.TENCENT_CLOUD_COS_BUCKET }} \
+            -r ${{ secrets.TENCENT_CLOUD_COS_REGION }}
+
+      - name: Upload to Tencent Cloud COS
+        run: uvx --python 3.11 coscmd upload -r dist/client/ /

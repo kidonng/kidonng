@@ -1,1 +1,8 @@
 @import "tailwindcss";
+
+@theme {
+    --color-kid-beige: #F5EAD8;
+    --color-kid-dark-brown: #543728;
+
+    --font-playpen-sans: 'Playpen Sans Variable', var(--font-sans);
+}
