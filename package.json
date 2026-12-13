@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "dev": "astro dev"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "latest",
+    "astro": "^7.5.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
